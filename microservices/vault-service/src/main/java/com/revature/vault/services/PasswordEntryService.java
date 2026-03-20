@@ -261,9 +261,11 @@ public class PasswordEntryService {
 
     public void importVaultCsv(String username, MultipartFile file) throws Exception {
 
-        BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()));
-        String line;
+        BufferedReader reader = new BufferedReader(
+                new InputStreamReader(file.getInputStream())
+        );
 
+        String line;
         boolean header = true;
 
         while ((line = reader.readLine()) != null) {
@@ -273,21 +275,37 @@ public class PasswordEntryService {
                 continue;
             }
 
-            String[] data = line.split(",");
+            // Split with -1 to keep empty values
+            String[] data = line.split(",", -1);
+
+            // Skip completely empty line
+            if (data.length == 0 || data[0].trim().isEmpty()) {
+                System.out.println("Skipping empty row: " + line);
+                continue;
+            }
 
             AllPasswordEntry entry = new AllPasswordEntry();
-            entry.setAccountName(data[0]);
-            entry.setWebsite(data[1]);
-            entry.setUsername(data[2]);
-            entry.setPasswordEncrypted(data[3]);
-            entry.setCategory(data[4]);
-            entry.setNotes(data[5]);
+
+            entry.setAccountName(getValue(data, 0));
+            entry.setWebsite(getValue(data, 1));
+            entry.setUsername(getValue(data, 2));
+            entry.setPasswordEncrypted(getValue(data, 3));
+            entry.setCategory(getValue(data, 4));
+            entry.setNotes(getValue(data, 5));
+
             entry.setOwnerUsername(username);
             entry.setCreatedAt(LocalDateTime.now());
             entry.setUpdatedAt(LocalDateTime.now());
 
             repo.save(entry);
         }
+    }
+
+    private String getValue(String[] data, int index) {
+        if (index >= data.length) {
+            return ""; // missing column → empty
+        }
+        return data[index] != null ? data[index].trim() : "";
     }
 
     private String escapeCsv(String value) {
@@ -371,4 +389,6 @@ public class PasswordEntryService {
             throw new RuntimeException(e);
         }
     }
+
+
 }

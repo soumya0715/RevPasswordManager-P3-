@@ -27,7 +27,7 @@ public class OtpService {
 
         otpStorage.put(user.getUsername(), otp);
 
-        // call user service to get email
+
         String email = userClient.getEmail(user.getUsername());
 
         SimpleMailMessage message = new SimpleMailMessage();

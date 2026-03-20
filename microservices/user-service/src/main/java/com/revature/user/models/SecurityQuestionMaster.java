@@ -1,5 +1,6 @@
 package com.revature.user.models;
 
+
 import jakarta.persistence.*;
 import lombok.Data;
 

@@ -132,7 +132,7 @@ login() {
 
         Swal.fire("Login Successful");
 
-        // ✅ FIX: notificationService use karne ke liye username pass karo
+        
         this.notificationService.getNotifications(username).subscribe((data: any[]) => {
 
           const unreadCount = data.filter((n: any) => !n.readStatus).length;

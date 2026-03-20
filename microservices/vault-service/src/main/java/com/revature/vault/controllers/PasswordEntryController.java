@@ -55,14 +55,7 @@ public class PasswordEntryController {
     }
 
 
-//    @GetMapping("/password/export")
-//    public ResponseEntity<byte[]> exportVault(@RequestHeader("X-Logged-In-Username") String username) throws Exception {
-//        byte[] data = service.exportVault(username);
-//        return ResponseEntity.ok()
-//                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=vault-backup.enc")
-//                .contentType(MediaType.APPLICATION_OCTET_STREAM)
-//                .body(data);
-//    }
+
 
     @PostMapping("/import/csv")
     public ResponseEntity<String> importCsv(

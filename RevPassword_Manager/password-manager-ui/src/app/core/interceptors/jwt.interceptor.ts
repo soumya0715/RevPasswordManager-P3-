@@ -4,6 +4,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
 
 
 const isPublic =
+    req.url.includes('/api/auth/login')
     req.url.includes('/api/otp') ||
     req.url.includes('/api/forgot');
 

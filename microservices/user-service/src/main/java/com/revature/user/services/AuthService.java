@@ -86,16 +86,7 @@ public class AuthService {
 
                 return "User Registered Successfully";
         }
-//
-//        public String login(LoginRequest request) {
-//
-//                Authentication authentication = authManager.authenticate(
-//                                new UsernamePasswordAuthenticationToken(
-//                                                request.getUsername(),
-//                                                request.getPassword()));
-//
-//                return jwtUtil.generateToken(authentication.getName());
-//        }
+
 
 
         public String login(LoginRequest request) {
