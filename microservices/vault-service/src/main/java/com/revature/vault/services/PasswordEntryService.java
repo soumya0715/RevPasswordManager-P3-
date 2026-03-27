@@ -275,7 +275,6 @@ public class PasswordEntryService {
                 continue;
             }
 
-            // Split with -1 to keep empty values
             String[] data = line.split(",", -1);
 
             // Skip completely empty line

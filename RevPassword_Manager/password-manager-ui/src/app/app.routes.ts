@@ -15,7 +15,7 @@ export const routes: Routes = [
         .then(m => m.LandingComponent)
   },
 
-  // ================= AUTH PAGES =================
+  
 
   { path: '', redirectTo: 'login', pathMatch: 'full' },
 
@@ -41,7 +41,7 @@ export const routes: Routes = [
   },
 
 
-  // ================= MAIN APP (WITH SIDEBAR) =================
+ 
 
   {
     path: '',

@@ -38,7 +38,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**",
                         "/api/otp/**",
-                        "/api/forgot/**").permitAll()
+                        "/api/forgot/**","/swagger-ui/**",
+                        "/v3/api-docs/**").permitAll()
                 .anyRequest().permitAll()
             )
             .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

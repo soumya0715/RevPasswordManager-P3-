@@ -55,7 +55,7 @@ public class ForgotPasswordController {
     }
 
 
-    // ✅ Step 3 — Reset Password
+
     @PostMapping("/reset")
     public String reset(
             @RequestBody ResetPasswordRequest request) {

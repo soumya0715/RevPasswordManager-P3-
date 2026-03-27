@@ -39,12 +39,12 @@ export class NotificationsComponent implements OnInit {
 
         this.notifications = data;
 
-        // ✅ FIX: unread count bhejo (NOT total)
+        
         const unreadCount = data.filter(n => !n.readStatus).length;
 
         this.notificationService.setNotificationCount(unreadCount);
-
         this.cdr.detectChanges();
+      
       },
       error: (err) => {
         console.error("Error fetching notifications", err);
@@ -54,6 +54,7 @@ export class NotificationsComponent implements OnInit {
  
   markAsRead(id: number) {
   this.notificationService.markAsRead(id).subscribe(() => {
+     this.loadNotifications();
 
    this.notifications = this.notifications.map(n =>
       n.id === id ? { ...n, readStatus: true } : n
@@ -70,6 +71,7 @@ export class NotificationsComponent implements OnInit {
   deleteNotification(id: number) {
  
     this.notificationService.deleteNotification(id).subscribe(() => {
+       this.loadNotifications();
  
       this.notifications = this.notifications.filter(n => n.id !== id);
 

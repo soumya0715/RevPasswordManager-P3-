@@ -45,6 +45,7 @@ togglePassword() {
 
   }
 ngOnInit() {
+  
 
   const savedPassword = localStorage.getItem('generatedPassword');
 

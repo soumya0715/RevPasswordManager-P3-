@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { NotificationService } from '../services/notification.service';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-navbar',
@@ -16,12 +17,14 @@ export class NavbarComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+     private cd: ChangeDetectorRef
   ) {}
 
  ngOnInit(): void {
   this.notificationService.notificationCount$.subscribe(count => {
     this.notificationCount = count || 0;
+    this.cd.detectChanges();
   });
   }
 

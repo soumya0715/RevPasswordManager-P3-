@@ -29,6 +29,13 @@ spring:
           uri: lb://user-service
           predicates:
             - Path=/api/auth/**,/api/forgot/**,/api/profile/**,/api/password/forgot/**,/api/password/reset/**,/api/user/**,/api/users/**
+
+        - id: user-swagger
+          uri: lb://user-service
+          predicates:
+            - Path=/user/v3/api-docs
+          filters:
+            - RewritePath=/user/v3/api-docs, /v3/api-docs
             
         - id: vault-service
           uri: lb://vault-service
@@ -36,6 +43,13 @@ spring:
             - Path=/api/vault/**
           filters:
             - JwtAuthenticationFilter
+
+        - id: vault-swagger
+          uri: lb://vault-service
+          predicates:
+            - Path=/vault/v3/api-docs
+          filters:
+            - RewritePath=/vault/v3/api-docs, /v3/api-docs
             
         - id: generator-service
           uri: lb://generator-service
@@ -43,24 +57,63 @@ spring:
             - Path=/api/generator/**
           filters:
             - JwtAuthenticationFilter
-            
+
+        - id: generator-swagger
+          uri: lb://generator-service
+          predicates:
+            - Path=/generator/v3/api-docs
+          filters:
+            - RewritePath=/generator/v3/api-docs, /v3/api-docs
+
+
         - id: security-service
           uri: lb://security-service
           predicates:
             - Path=/api/security/**
           filters:
             - JwtAuthenticationFilter
+
+        - id: security-swagger
+          uri: lb://security-service
+          predicates:
+            - Path=/security/v3/api-docs
+          filters:
+            - RewritePath=/security/v3/api-docs, /v3/api-docs
             
         - id: notification-service
           uri: lb://notification-service
           predicates:
             - Path=/api/otp/**
 
+        - id: notification-swagger
+          uri: lb://notification-service
+          predicates:
+            - Path=/notification/v3/api-docs
+          filters:
+            - RewritePath=/notification/v3/api-docs, /v3/api-docs
 
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    urls:
+      - name: user-service
+        url: /user/v3/api-docs
+      - name: vault-service
+        url: /vault/v3/api-docs
+      - name: generator-service
+        url: /generator/v3/api-docs
+      - name: security-service
+        url: /security/v3/api-docs
+      - name: notification-service
+        url: /notification/v3/api-docs
 
 # Shared secret key across services
 jwt:

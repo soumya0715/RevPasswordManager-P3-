@@ -19,7 +19,7 @@ import java.security.Key;
 @Component
 public class JwtAuthenticationFilter extends AbstractGatewayFilterFactory<JwtAuthenticationFilter.Config> {
 
-    // Default secret for development purposes. Should be externalized in vault or config server.
+
     @Value("${jwt.secret:defaultSecretKeyWithAtLeast256BitsForSecurityP3Project12345!}")
     private String secretKey;
 
@@ -31,8 +31,14 @@ public class JwtAuthenticationFilter extends AbstractGatewayFilterFactory<JwtAut
     public GatewayFilter apply(Config config) {
         return (exchange, chain) -> {
             ServerHttpRequest request = exchange.getRequest();
+            String path = request.getURI().getPath();
 
-            // Skip validation for public auth endpoints
+            if (path.contains("/swagger-ui") || path.contains("/v3/api-docs")) {
+                return chain.filter(exchange);
+            }
+
+
+
             if (request.getURI().getPath().contains("/api/auth/login") || 
                 request.getURI().getPath().contains("/api/auth/register")) {
                 return chain.filter(exchange);
@@ -58,7 +64,7 @@ public class JwtAuthenticationFilter extends AbstractGatewayFilterFactory<JwtAut
                         .parseClaimsJws(token)
                         .getBody();
 
-                // Mutate request to pass username downstream
+
                 ServerHttpRequest mutatedRequest = exchange.getRequest().mutate()
                         .header("X-Logged-In-Username", claims.getSubject())
                         .build();
@@ -74,11 +80,13 @@ public class JwtAuthenticationFilter extends AbstractGatewayFilterFactory<JwtAut
     private Mono<Void> onError(org.springframework.web.server.ServerWebExchange exchange, String err, HttpStatus httpStatus) {
         ServerHttpResponse response = exchange.getResponse();
         response.setStatusCode(httpStatus);
-        // Add log here in a real app
+
         return response.setComplete();
     }
 
-    public static class Config {
-        // configuration properties
+        public static class Config {
+
+        }
     }
-}
+
+
